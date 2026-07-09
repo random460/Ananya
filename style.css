@@ -1,0 +1,799 @@
+/* ===============================
+   GLOBAL SETTINGS
+================================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+width:100%;
+height:100%;
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+background:#090012;
+color:#fff;
+}
+
+/* ===============================
+   ANIMATED BACKGROUND
+================================= */
+
+body{
+
+background:
+radial-gradient(circle at top,#32104d,#12001f 60%,#090012);
+
+}
+
+/* ===============================
+   PAGE
+================================= */
+
+.page{
+
+position:absolute;
+inset:0;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:25px;
+
+opacity:0;
+visibility:hidden;
+
+transform:translateY(40px);
+
+transition:1s;
+
+}
+
+.page.active{
+
+opacity:1;
+visibility:visible;
+
+transform:translateY(0);
+
+}
+
+/* ===============================
+   GLASS CARD
+================================= */
+
+.glass{
+
+width:min(92vw,780px);
+
+padding:35px;
+
+border-radius:28px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.15);
+
+box-shadow:
+0 20px 60px rgba(0,0,0,.45);
+
+text-align:center;
+
+}
+
+.center{
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+justify-content:center;
+
+}
+
+/* ===============================
+   TEXT
+================================= */
+
+.tag{
+
+display:inline-block;
+
+padding:8px 18px;
+
+border-radius:999px;
+
+background:rgba(255,255,255,.08);
+
+font-size:14px;
+
+margin-bottom:20px;
+
+}
+
+.title{
+
+font-family:'Great Vibes',cursive;
+
+font-size:64px;
+
+color:#ffd86f;
+
+margin-bottom:15px;
+
+}
+
+.name{
+
+font-size:42px;
+
+font-weight:700;
+
+margin-bottom:18px;
+
+color:#ff85c8;
+
+}
+
+.text{
+
+font-size:18px;
+
+line-height:1.9;
+
+color:#f5f5f5;
+
+margin-bottom:28px;
+
+}
+
+/* ===============================
+   BUTTONS
+================================= */
+
+.nextBtn,
+#musicBtn{
+
+cursor:pointer;
+
+border:none;
+
+border-radius:14px;
+
+padding:14px 26px;
+
+font-size:18px;
+
+font-weight:700;
+
+transition:.35s;
+
+}
+
+.nextBtn{
+
+background:linear-gradient(135deg,#ffd86f,#ff79c9);
+
+color:#111;
+
+margin-top:15px;
+
+}
+
+.nextBtn:hover{
+
+transform:translateY(-4px);
+
+box-shadow:
+0 15px 35px rgba(255,105,180,.35);
+
+}
+
+#musicBtn{
+
+position:fixed;
+
+top:18px;
+
+right:18px;
+
+z-index:999;
+
+width:58px;
+
+height:58px;
+
+border-radius:50%;
+
+background:#ff79c9;
+
+font-size:22px;
+
+color:#fff;
+
+}
+/* ===============================
+   STARS
+================================= */
+
+#stars{
+
+position:fixed;
+inset:0;
+overflow:hidden;
+pointer-events:none;
+z-index:-4;
+
+}
+
+.star{
+
+position:absolute;
+
+width:2px;
+height:2px;
+
+background:#fff;
+
+border-radius:50%;
+
+box-shadow:
+0 0 10px #fff,
+0 0 20px #fff;
+
+animation:twinkle 3s infinite ease-in-out;
+
+}
+
+@keyframes twinkle{
+
+0%,100%{
+
+opacity:.2;
+transform:scale(.6);
+
+}
+
+50%{
+
+opacity:1;
+transform:scale(1.3);
+
+}
+
+}
+
+/* ===============================
+   HEARTS
+================================= */
+
+#hearts{
+
+position:fixed;
+inset:0;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:-3;
+
+}
+
+.heart{
+
+position:absolute;
+
+bottom:-50px;
+
+font-size:22px;
+
+animation:heartFloat 6s linear forwards;
+
+filter:drop-shadow(0 0 10px hotpink);
+
+}
+
+@keyframes heartFloat{
+
+0%{
+
+transform:
+translateY(0)
+scale(.6);
+
+opacity:0;
+
+}
+
+15%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:
+translateY(-120vh)
+rotate(360deg)
+scale(1.3);
+
+opacity:0;
+
+}
+
+}
+
+/* ===============================
+   PETALS
+================================= */
+
+#petals{
+
+position:fixed;
+
+inset:0;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:-2;
+
+}
+
+.petal{
+
+position:absolute;
+
+top:-40px;
+
+width:16px;
+
+height:16px;
+
+background:linear-gradient(135deg,#ff79c9,#ffd86f);
+
+border-radius:
+70% 30%
+70% 30%;
+
+opacity:.9;
+
+animation:petalFall 9s linear forwards;
+
+}
+
+@keyframes petalFall{
+
+0%{
+
+transform:
+translateY(0)
+rotate(0deg);
+
+}
+
+100%{
+
+transform:
+translateY(120vh)
+rotate(720deg);
+
+}
+
+}
+
+/* ===============================
+   FIREWORKS
+================================= */
+
+.fire{
+
+position:fixed;
+
+width:10px;
+height:10px;
+
+border-radius:50%;
+
+animation:explode 1.4s linear forwards;
+
+box-shadow:
+0 0 15px currentColor,
+0 0 35px currentColor;
+
+z-index:999;
+
+}
+
+@keyframes explode{
+
+0%{
+
+transform:scale(.2);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:
+scale(3);
+
+opacity:0;
+
+}
+}
+
+/* ===============================
+   FADE ANIMATION
+================================= */
+
+.glass{
+
+animation:fadeCard .9s ease;
+
+}
+
+@keyframes fadeCard{
+
+from{
+
+opacity:0;
+
+transform:
+translateY(40px)
+scale(.95);
+
+}
+
+to{
+
+opacity:1;
+
+transform:
+translateY(0)
+scale(1);
+
+}
+
+}
+/* ===============================
+   CAKE
+================================= */
+
+.cakeBox{
+margin:30px auto;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.cake{
+position:relative;
+width:220px;
+height:180px;
+}
+
+.cake-bottom,
+.cake-middle,
+.cake-top{
+
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+border-radius:16px;
+
+}
+
+.cake-bottom{
+bottom:0;
+width:220px;
+height:70px;
+background:linear-gradient(#ff6eb6,#ff3d8f);
+}
+
+.cake-middle{
+bottom:60px;
+width:180px;
+height:55px;
+background:linear-gradient(#ff8fc9,#ff61ab);
+}
+
+.cake-top{
+bottom:108px;
+width:140px;
+height:45px;
+background:linear-gradient(#ffc4e2,#ff9ccf);
+}
+
+/* ===============================
+   CANDLES
+================================= */
+
+.candles{
+
+position:absolute;
+
+bottom:150px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+display:flex;
+
+gap:18px;
+
+}
+
+.candle{
+
+width:10px;
+height:45px;
+
+border-radius:8px;
+
+background:
+repeating-linear-gradient(
+45deg,
+#fff 0 5px,
+#ff7ac8 5px 10px
+);
+
+position:relative;
+
+}
+
+.flame{
+
+position:absolute;
+
+top:-18px;
+left:50%;
+
+transform:translateX(-50%);
+
+width:14px;
+height:18px;
+
+background:gold;
+
+border-radius:50% 50% 50% 50%;
+
+box-shadow:
+0 0 10px gold,
+0 0 25px orange;
+
+animation:flicker .6s infinite alternate;
+
+}
+
+@keyframes flicker{
+
+from{
+
+transform:
+translateX(-50%)
+scale(.9);
+
+}
+
+to{
+
+transform:
+translateX(-50%)
+scale(1.2);
+
+}
+
+}
+
+/* ===============================
+   GIFT BOX
+================================= */
+
+.giftBox{
+
+position:relative;
+
+margin:30px auto;
+
+width:170px;
+height:170px;
+
+cursor:pointer;
+
+transition:.6s;
+
+}
+
+.giftBody{
+
+width:170px;
+height:170px;
+
+background:linear-gradient(
+135deg,
+#ff5aa5,
+#ff9ad1
+);
+
+border-radius:20px;
+
+position:relative;
+
+}
+
+.giftLid{
+
+position:absolute;
+
+top:-22px;
+
+width:170px;
+height:35px;
+
+background:#ffd86f;
+
+border-radius:16px;
+
+transition:.6s;
+
+z-index:2;
+
+}
+
+.ribbonV{
+
+position:absolute;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:16px;
+
+height:100%;
+
+background:white;
+
+}
+
+.ribbonH{
+
+position:absolute;
+
+top:50%;
+
+transform:translateY(-50%);
+
+width:100%;
+
+height:16px;
+
+background:white;
+
+}
+
+.giftBox.open .giftLid{
+
+transform:
+translateY(-35px)
+rotate(-10deg);
+
+}
+
+.giftMessage{
+
+margin-top:25px;
+
+font-size:20px;
+
+font-weight:bold;
+
+color:#ffd86f;
+
+opacity:0;
+
+transition:.6s;
+
+}
+
+.giftMessage.show{
+
+opacity:1;
+
+}
+
+/* ===============================
+   FINAL PAGE
+================================= */
+
+.finalTitle{
+
+font-family:'Great Vibes',cursive;
+
+font-size:68px;
+
+color:#ffd86f;
+
+margin-bottom:20px;
+
+text-shadow:
+0 0 20px gold;
+
+}
+
+.loveQuote{
+
+margin-top:25px;
+
+font-size:22px;
+
+color:#ffb6dc;
+
+font-style:italic;
+
+animation:glow 2s infinite alternate;
+
+}
+
+@keyframes glow{
+
+from{
+
+opacity:.5;
+
+}
+
+to{
+
+opacity:1;
+
+text-shadow:
+0 0 15px hotpink;
+
+}
+
+/* ===============================
+   MOBILE
+================================= */
+
+@media(max-width:600px){
+
+.title{
+font-size:46px;
+}
+
+.name{
+font-size:30px;
+}
+
+.text{
+font-size:16px;
+}
+
+.cake{
+transform:scale(.8);
+}
+
+.giftBox{
+transform:scale(.85);
+}
+
+.finalTitle{
+font-size:46px;
+}
+
+}

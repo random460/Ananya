@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday My Love ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- Animated Background -->
+
+<div id="stars"></div>
+<div id="hearts"></div>
+<div id="petals"></div>
+<div id="fireworks"></div>
+
+<!-- Music -->
+
+<button id="musicBtn">🎵</button>
+
+<audio id="bgMusic" loop>
+<source src="msc1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ================= PAGE 1 ================= -->
+
+<section class="page active">
+
+<div class="glass">
+
+<h3 class="tag">
+✨ A Special Surprise ✨
+</h3>
+
+<h1 class="title">
+Happy Birthday
+</h1>
+
+<h2 class="name">
+My Love ❤️<br>
+Ananya
+</h2>
+
+<p class="text">
+
+Today is not just your birthday...
+
+It's the day the most beautiful girl came into this world.
+
+Thank you for filling my life with love,
+smiles,
+care,
+and happiness.
+
+Today is completely yours. ❤️
+
+</p>
+
+<button class="nextBtn" onclick="nextPage()">
+
+Start Surprise 💖
+
+</button>
+
+</div>
+
+</section>
+<!-- ================= PAGE 2 ================= -->
+
+<section class="page">
+
+<div class="glass">
+
+<h1 class="title">
+For My Beautiful Ananya ❤️
+</h1>
+
+<p class="text">
+
+Every moment spent with you
+is one of the most beautiful memories of my life.
+
+Your smile makes my darkest days brighter,
+your care gives me strength,
+and your love makes me feel complete.
+
+I don't just want to celebrate your birthday...
+
+I want to celebrate every little moment
+that I get to spend with you.
+
+Happy Birthday, My Love. ❤️🌹
+
+</p>
+
+<button class="nextBtn" onclick="nextPage()">
+Continue ➜
+</button>
+
+</div>
+
+</section>
+<!-- ================= PAGE 3 ================= -->
+
+<section class="page">
+
+<div class="glass center">
+
+<h1 class="title">
+🎂 Make A Wish
+</h1>
+
+<p class="text">
+Close your eyes...<br>
+Make your sweetest wish...<br>
+Then blow the candles. ❤️
+</p>
+
+<div class="cakeBox" id="cakeBox">
+
+<div class="cake">
+
+<div class="cake-top"></div>
+
+<div class="cake-middle"></div>
+
+<div class="cake-bottom"></div>
+
+<div class="candles">
+
+<div class="candle">
+<div class="flame"></div>
+</div>
+
+<div class="candle">
+<div class="flame"></div>
+</div>
+
+<div class="candle">
+<div class="flame"></div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+<button class="nextBtn" onclick="enableMic()">
+🎤 Enable Microphone
+</button>
+
+<button class="nextBtn" onclick="blowCandles()">
+;🕯 Blow Candles
+</button>
+
+<button class="nextBtn" onclick="nextPage()">
+Next ➜
+</button>
+
+</div>
+
+</section>
+<!-- ================= PAGE 4 ================= -->
+
+<section class="page">
+
+<div class="glass center">
+
+<h1 class="title">
+💖 Every Moment With You
+</h1>
+
+<p class="text">
+
+Every smile of yours is my favorite memory.
+
+Every laugh of yours is my favorite song.
+
+Every moment with you feels like
+the most beautiful chapter of my life.
+
+I don't need a perfect world...
+
+Because I already have you. ❤️🌹
+
+</p>
+
+<div class="memoryHearts">
+
+<div class="heartCard">❤️</div>
+<div class="heartCard">🌹</div>
+<div class="heartCard">💖</div>
+<div class="heartCard">✨</div>
+
+</div>
+
+<button class="nextBtn" onclick="nextPage()">
+
+Continue ➜
+
+</button>
+
+</div>
+
+</section>
+<!-- ================= PAGE 5 ================= -->
+
+<section class="page">
+
+<div class="glass center">
+
+<h1 class="title">
+🎁 A Gift For You
+</h1>
+
+<p class="text">
+
+Tap the gift box...
+
+A little surprise is waiting inside just for you. ❤️
+
+</p>
+
+<div class="giftBox" id="giftBox" onclick="openGift()">
+
+<div class="giftLid"></div>
+
+<div class="giftBody">
+
+<div class="ribbonV"></div>
+
+<div class="ribbonH"></div>
+
+</div>
+
+</div>
+
+<p id="giftMessage" class="giftMessage">
+
+</p>
+
+<button class="nextBtn" onclick="nextPage()">
+
+Continue ➜
+
+</button>
+
+</div>
+
+</section>
+<!-- ================= PAGE 6 ================= -->
+
+<section class="page">
+
+<div class="glass center">
+
+<h1 class="finalTitle">
+💖 Happy Birthday My Love 💖
+</h1>
+
+<h2 class="name">
+Ananya ❤️
+</h2>
+
+<p class="text">
+
+You are the most beautiful part of my life.
+
+Thank you for loving me,
+understanding me,
+supporting me,
+and making every single day special.
+
+On your birthday,
+I only wish that your smile never fades,
+your dreams always come true,
+and our love grows stronger every single day.
+
+I Love You Forever. ❤️🌹
+
+</p>
+
+<div class="loveQuote">
+
+✨ "Forever isn't long enough with you." ✨
+
+</div>
+
+<button class="nextBtn" onclick="restart()">
+🔁 Replay Surprise
+</button>
+
+</div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
